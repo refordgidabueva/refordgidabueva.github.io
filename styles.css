@@ -1,177 +1,147 @@
-/* Colours come from the iodine test for starch and the cassava plant. */
+/* A field trial seen from above: strips of plots with paths between them.
+   Colours are the cassava plant's own. */
 :root{
-  --starch:#fff; --stain:#ecebf6; --ink:#1d1b4c; --soft:#55537a; --rule:#d3d1e6;
-  --breeding:#1f7a4d; --genetics:#c4254f; --bio:#4a45d1; --teaching:#e59a0c;
+  --canopy:#0d3b27; --petiole:#b3193c; --newleaf:#cbe293; --leaf:#267a47; --root:#fff; --shade:#e2efd2;
+  --path:10px; --edge:clamp(1rem,2.5vw,2.25rem); --label:11rem;
+  --stake:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--starch);color:var(--ink);font:400 1.0625rem/1.6 Commissioner,"Gill Sans","Trebuchet MS",sans-serif;font-variation-settings:"FLAR" 0,"VOLM" 0}
-h1,h2,h3,h4,p,ul{margin:0;padding:0}
-ul{list-style:none}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--path)}
+body{margin:0;background:var(--canopy);color:#fff;font:400 1.0625rem/1.5 "Sofia Sans","Segoe UI",sans-serif}
+h1,h2,h3,h4,p,dl,dd{margin:0}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--bio);outline-offset:3px;border-radius:3px}
-h1,h2,h3{font-variation-settings:"FLAR" 100,"VOLM" 60;text-wrap:balance}
-h1{font-size:clamp(3.4rem,9.4vw,8rem);line-height:.92;font-weight:750;letter-spacing:-.035em}
-h2{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.08;font-weight:700;letter-spacing:-.02em}
-h3{font-size:1.45rem;line-height:1.2;font-weight:700;letter-spacing:-.01em}
-h4{font-size:1.125rem;line-height:1.35;font-weight:650}
-.wrap{width:min(1200px,100% - 3rem);margin-inline:auto}
-.block{padding-block:clamp(4rem,9vw,7rem) 0}
-.split{display:grid;grid-template-columns:5fr 6fr;gap:1.5rem 4rem}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.skip{position:absolute;left:-99rem}
-.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:5}
-
-.bar{padding-block:1.25rem}
-.bar nav{display:flex;flex-wrap:wrap;gap:.25rem clamp(1rem,3vw,2rem)}
-.bar a{text-decoration:none;font-weight:550;padding-block:.35rem}
-.bar a:hover{text-decoration:underline}
-
-/* The portrait stands behind the career panel; its white backdrop is the page. */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) min(37rem,50%);gap:1rem;align-items:end}
-.intro{padding-block:2.5rem 3.5rem}
-/* The photo has empty space on its left, so the name may reach into it. */
-.intro h1{position:relative;z-index:1;margin-right:-4rem}
-.lead{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.45;max-width:34em;margin-top:1.75rem}
-.where{color:var(--soft);margin-top:.75rem}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin-top:1.75rem}
-.btn{background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:.7rem 1.4rem;border-radius:99px}
-.btn:hover{background:var(--bio)}
-.portrait{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:top;filter:brightness(1.025)}
-
-/* Career graph */
-.career{background:var(--stain);overflow:hidden;padding-block:2rem 2.25rem}
-.graph{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}
-.tall,.legend{display:none}
-.strand{fill:none;stroke-width:9;stroke-linecap:round;pointer-events:none}
-.strand.breeding{stroke:var(--breeding)}.strand.genetics{stroke:var(--genetics)}.strand.bio{stroke:var(--bio)}.strand.teaching{stroke:var(--teaching)}
-.graph text{fill:var(--ink);font-size:14px}
-.graph .t{font-weight:650}
-.graph .o,.graph .yr{fill:var(--soft);font-size:13px}
-.graph .name{font-weight:650;paint-order:stroke;stroke:#fff;stroke-width:12px;stroke-linejoin:round;pointer-events:none}
-.graph .name.out{stroke:var(--stain)}
-.tick{stroke:var(--soft);fill:none}
-.graph .lead{stroke:var(--soft);stroke-width:1;fill:none}
-.node{text-decoration:none;cursor:pointer}
-.node rect{fill:#fff;stroke:var(--ink);stroke-width:2}
-.node:hover rect,.node:focus-visible rect{stroke-width:4}
-.node:hover .t,.node:focus-visible .t{text-decoration:underline}
-.node:focus-visible{outline:none}
-.caption{max-width:62ch;margin-top:1.5rem;color:var(--soft)}
-/* Small screens reach the graph after scrolling, so it is simply there. */
-@media (prefers-reduced-motion:no-preference) and (min-width:901px){
-  .career .strand{stroke-dasharray:1;animation:draw 1.8s cubic-bezier(.5,0,.2,1) both}
-  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-.prose{display:grid;gap:1rem;max-width:62ch}
-
-/* Research: two strands of work that join */
-.thesis{max-width:21em}
-.deck{font-size:1.2rem;line-height:1.5;max-width:58ch;margin-top:1.25rem}
-.merge{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(2rem,8vw,7rem);margin-top:3rem}
-.arm{display:grid;align-content:start;gap:.75rem;padding-bottom:1.5rem}
-.arm.bio{border-left:9px solid var(--bio);padding-left:1.75rem}
-.arm.genetics{border-right:9px solid var(--genetics);padding-right:1.75rem}
-.how{color:var(--soft)}
-.how b{color:var(--ink);font-weight:650}
-.join{grid-column:1/-1;width:100%;height:90px;display:block}
-.join .strand{vector-effect:non-scaling-stroke;stroke-linecap:butt}
-.goal{grid-column:1/-1;justify-self:center;width:min(46rem,100%);background:#fff;border:2px solid var(--ink);border-radius:2rem;padding:2rem 2.25rem;display:grid;gap:.75rem}
-
-/* CV */
-.cvhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
+a:hover{text-decoration-thickness:3px}
 button{font:inherit;color:inherit;cursor:pointer}
-.print{background:none;border:0;padding:.4rem 0;text-decoration:underline;text-underline-offset:.2em}
-.filter{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.75rem}
-.filter button{display:flex;align-items:center;gap:.55rem;background:var(--stain);border:2px solid transparent;border-radius:99px;padding:.4rem 1rem;font-weight:550}
-.filter button:hover{border-color:var(--rule)}
-.filter button[aria-pressed=true]{background:#fff;border-color:var(--ink)}
-.filter i,.legend i{width:1.1rem;height:.5rem;border-radius:9px}
-i.breeding{background:var(--breeding)}i.genetics{background:var(--genetics)}i.bio{background:var(--bio)}i.teaching{background:var(--teaching)}
-.group{display:grid;grid-template-columns:13rem 1fr;gap:1rem 2rem;margin-top:3.5rem}
-.group h3{position:sticky;top:1.5rem;align-self:start;padding-top:.7rem}
-.entry{display:grid;grid-template-columns:2.25rem minmax(0,1fr) 11rem 3rem;gap:0 1.25rem;padding:.75rem;border-radius:1rem;transition:opacity .25s}
-.entry+.entry{margin-top:1rem}
-.entry:target{background:var(--stain)}
-.bars{display:flex;gap:4px}
-.bars i{width:7px;border-radius:9px}
-.what p{max-width:60ch}
-.org{color:var(--soft)}
-.org+p{margin-top:.35rem}
-.date{color:var(--soft);font-variant-numeric:tabular-nums}
-.logo{width:3rem;height:3rem;object-fit:contain}
-.dim{opacity:.25}
-.strand,.node{transition:opacity .25s}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--stake);line-height:1;text-wrap:balance}
+header,main{padding-inline:var(--edge)}
+.skip{position:absolute;left:-99rem}
+.skip:focus{left:1rem;top:1rem;background:#fff;color:var(--canopy);padding:.5rem 1rem;z-index:9}
 
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:2.5rem}
-.skill{border-top:9px solid;padding-top:1.1rem}
-.skill.bio{border-color:var(--bio)}.skill.genetics{border-color:var(--genetics)}.skill.breeding{border-color:var(--breeding)}
-.skill ul{margin-top:.75rem}
-.skill li{padding-block:.2rem}
+nav{display:flex;flex-wrap:wrap;gap:.25rem clamp(1rem,2.5vw,2rem);padding-block:1.1rem}
+nav a{text-decoration:none;font-weight:600;padding-block:.3rem}
+nav a:hover{text-decoration:underline}
 
-footer{background:var(--ink);color:#fff;margin-top:clamp(4rem,9vw,7rem);padding-block:clamp(3.5rem,7vw,5.5rem) 2rem}
-footer :focus-visible{outline-color:var(--teaching)}
-.reach{display:grid;gap:1.1rem;margin:1.75rem 0 0}
-.reach dt{color:#c9c7ea}
-.reach dd{margin:0;font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.35;font-weight:650;overflow-wrap:anywhere}
-footer .copy{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem;margin-top:3rem;color:#c9c7ea}
-footer .copy a{margin-left:auto}
+/* Opening: the name fills one side, the portrait is the first white plot. */
+.hero{--h:min(43vw,41rem);display:grid;grid-template-columns:minmax(0,1fr) var(--h);gap:var(--path);height:var(--h)}
+h1{display:flex;flex-direction:column;justify-content:space-between;font-size:calc(var(--h)*.45);font-weight:900;line-height:.72;letter-spacing:-.015em;padding-block:.035em .02em;margin-left:-.03em}
+.portrait{display:block;width:100%;height:100%;object-fit:cover;object-position:bottom;background:var(--root);filter:brightness(1.025)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) min(43vw,41rem);gap:1.5rem var(--path);padding-block:2.25rem 4rem}
+.lead{font-size:clamp(1.4rem,2.3vw,2.1rem);line-height:1.25;font-weight:500;max-width:23em;padding-right:2rem;text-wrap:pretty}
+.about{max-width:38rem}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;margin-top:1.5rem}
+.btn{background:#fff;color:var(--canopy);text-decoration:none;font-weight:700;padding:.7rem 1.3rem}
+.btn:hover{background:var(--newleaf)}
 
-@media (max-width:900px){
-  .split{grid-template-columns:1fr}
-  .wide{display:none}
-  .tall{display:block;max-width:30rem;margin-inline:auto;overflow:hidden}
-  .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin-bottom:2rem;font-weight:550}
-  .legend li{display:flex;align-items:center;gap:.5rem}
-  .caption{margin-top:2rem}
-  .group{grid-template-columns:1fr}
-  .group h3{position:static}
-  .skills{grid-template-columns:1fr 1fr}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;padding:0 0 1rem var(--label)}
+.tools p{margin-right:auto}
+.tools button{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+
+/* Strips and plots */
+.strip{display:grid;grid-template-columns:calc(var(--label) - var(--path)) minmax(0,1fr);gap:var(--path);margin-bottom:var(--path)}
+.strip h2{font-size:2rem;font-weight:800;padding:1.1rem 1rem 0 0}
+.plots{display:flex;gap:var(--path);min-height:15rem}
+.plot{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:1.1rem 1.2rem 1.2rem;transition:flex-grow .5s cubic-bezier(.3,0,.1,1)}
+.research .plot{background:var(--petiole)}
+.teaching .plot{background:var(--newleaf);color:var(--canopy)}
+.study .plot{background:var(--root);color:var(--canopy)}
+.service .plot{background:var(--leaf)}
+.skills .plot{background:var(--shade);color:var(--canopy)}
+.plot h3{font-size:1.75rem;font-weight:800;hyphens:manual}
+.plot.can{cursor:pointer}
+.plot.can h3{padding-right:1.75rem}
+.plot h3 button{all:unset;cursor:pointer}
+.plot h3 button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.plot.can:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.12em}
+/* Plus that turns into a minus */
+.plot.can::before,.plot.can::after{content:"";position:absolute;right:1.1rem;top:1.85rem;width:1rem;height:3px;background:currentColor;transition:transform .35s}
+.plot.can::after{transform:rotate(90deg)}
+.plot.open::after{transform:none}
+.org{margin-top:.6rem;line-height:1.35}
+.date{font-weight:700;line-height:1.35}
+.logo{width:3rem;height:3rem;object-fit:contain;margin-top:auto;mix-blend-mode:multiply}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,0,.1,1)}
+.fold>div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility .5s}
+.fold p{max-width:62ch}
+.fold p+p{margin-top:.6rem}
+.fold>div>:first-child{padding-top:1rem}
+.fold>div>:last-child{padding-bottom:1rem}
+.open>.fold{grid-template-rows:1fr}
+.open>.fold>div{visibility:visible}
+.plot.open{flex-grow:2.6}
+.skills .plot p{margin-top:.8rem;font-size:1.125rem}
+
+/* The thesis is the largest plot in the field. */
+#thesis.open{flex-grow:5}
+#thesis.open h3{font-size:clamp(2.6rem,5vw,4.6rem);line-height:.9;font-weight:900;max-width:14em}
+.deck{font-size:1.3rem;line-height:1.35}
+.arms{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem 1.75rem;margin-top:1.6rem}
+.arms h4{font-size:1.6rem;font-weight:800;margin-bottom:.5rem}
+.arms .how{font-weight:600}
+
+footer{background:var(--root);color:var(--canopy);margin-top:4.5rem;padding:clamp(3rem,6vw,5rem) var(--edge) 1.5rem}
+footer h2{font-size:clamp(3rem,9vw,8.5rem);line-height:.84;font-weight:900;letter-spacing:-.01em;max-width:11em}
+footer dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1.5rem 2rem;margin-top:3rem}
+footer dd{font-size:1.3rem;font-weight:700;overflow-wrap:anywhere}
+.end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;margin-top:4rem}
+
+@media (max-width:1000px){
+  :root{--label:0rem}
+  .strip{grid-template-columns:minmax(0,1fr);margin-bottom:2.5rem}
+  .strip h2{padding:0}
+  .plots{flex-direction:column;min-height:0}
+  .plot,.plot.open,#thesis.open{flex:none}
+  .plot.can h3{padding-right:2.5rem}
+  .logo{position:absolute;right:1.1rem;bottom:1.1rem;width:2.5rem;height:2.5rem}
+  .plot:has(.logo) .org{padding-right:3rem}
+  .plot.open .logo{display:none}
+  .intro{grid-template-columns:1fr}
+  .arms{grid-template-columns:1fr}
+  footer dl{grid-template-columns:1fr 1fr}
 }
-@media (max-width:700px){
-  .wrap{width:calc(100% - 2.5rem)}
-  .hero{grid-template-columns:1fr;gap:0}
-  .intro{padding-block:1rem 1.5rem}
-  .intro h1{margin-right:0}
-  .portrait{width:min(28rem,100%);margin-inline:auto}
-  .merge{grid-template-columns:1fr}
-  .arm.genetics{border-right:0;padding-right:0;border-left:9px solid var(--genetics);padding-left:1.75rem;margin-top:1.5rem}
-  .join{display:none}
-  .goal{margin-top:1.5rem;padding:1.5rem}
-  .entry{grid-template-columns:1.6rem minmax(0,1fr) 2.75rem;gap:0 .6rem;padding:.75rem .5rem}
-  .bars{grid-row:1/3}
-  .date{grid-column:2;grid-row:2;margin-top:.35rem}
-  .logo{grid-column:3;grid-row:1;width:2.75rem;height:2.75rem}
+@media (max-width:600px){
+  :root{--path:7px}
+  .hero{display:block;height:auto}
+  h1{font-size:39vw;gap:.09em;line-height:.74;margin-bottom:1.25rem}
+  .portrait{height:auto;aspect-ratio:1}
+  .intro{padding-block:1.75rem 3rem}
+  .lead{padding-right:0}
+  .print{display:none}
+  footer dl{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
 }
 @media print{
   @page{margin:16mm}
-  body{font-size:10pt;line-height:1.4}
-  .bar,.career,.filter,.print,.portrait,.join,.skip,.logo,footer{display:none!important}
-  .hero,.split,.merge{display:block}
-  .wrap{width:100%}
-  h1,h2,h3{letter-spacing:0;break-after:avoid}
-  h1{font-size:30pt}h2{font-size:16pt;margin-bottom:6pt}h3{font-size:12pt}h4{font-size:10.5pt}
-  .intro{padding:0}.lead,.deck{font-size:11pt}
-  .btn{background:none;color:inherit;padding:0}
-  .block{padding-top:18pt}
-  .group{grid-template-columns:6.5rem 1fr;gap:1rem;margin-top:12pt}
-  .group h3{position:static;padding-top:0}
-  .entry+.entry{margin-top:8pt}
-  .entry{break-inside:avoid;padding:0;grid-template-columns:1.5rem minmax(0,1fr) 9.5rem}
-  .entry:target{background:none}
-  .dim{opacity:1}
-  .merge{margin-top:12pt}
-  .arm,.arm.bio,.arm.genetics{border:0;padding:0 0 8pt;gap:3pt;break-inside:avoid}
-  .goal{border:0;padding:0;width:100%;gap:3pt;break-inside:avoid}
-  .hero .btn::after{content:" at " attr(data-address)}
-  #skills{break-inside:avoid}
-  .skill{display:block;border:0;padding:0}
-  .skill ul{margin:0}
-  .skill li{display:inline;padding:0}
-  .skill li+li::before{content:", "}
-  .skills{grid-template-columns:1fr 1fr;gap:6pt 24pt;margin-top:0}
-  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body{background:#fff;color:#0d3b27;font-size:10pt;line-height:1.38}
+  nav,.portrait,.tools,.logo,.skip,footer,.plot::before,.plot::after{display:none!important}
+  header,main{padding:0}
+  .hero,.intro,.plots,.plot{display:block!important;height:auto;min-height:0}
+  /* The condensed cut loses its word spaces when a PDF is read by software. */
+  h1,h2,h3,h4{font-family:"Sofia Sans",sans-serif;letter-spacing:0!important}
+  h1{display:block;font-size:28pt;line-height:1.1;margin:0}
+  .intro{padding:4pt 0 0}
+  .lead{font-size:12pt;max-width:none;padding:0}
+  .about{max-width:none;margin-top:5pt}
+  .actions{margin-top:5pt}
+  .btn{background:none;padding:0}
+  .btn::after{content:" at " attr(data-address)}
+  .strip{grid-template-columns:7.5rem 1fr;gap:12pt;margin:12pt 0 0;padding-top:7pt;border-top:1.5pt solid var(--petiole)}
+  .strip h2{font-size:12pt;padding:0;break-after:avoid}
+  .plot{background:none!important;color:inherit;padding:0 0 8pt;break-inside:avoid}
+  .plot h3,#thesis.open h3{font-size:11.5pt;line-height:1.2;font-weight:700;max-width:none;padding:0}
+  .org{margin-top:1pt;padding:0!important}
+  .org,.date{display:inline}
+  .date::before{content:", "}
+  .fold{grid-template-rows:1fr!important}
+  .fold>div{visibility:visible!important}
+  .fold>div>:first-child{padding-top:2pt}
+  .fold>div>:last-child{padding-bottom:0}
+  .fold p+p{margin-top:2pt}
+  .deck{font-size:10.5pt}
+  .arms{display:block;margin:0}
+  .arms h4{font-size:10.5pt;margin:5pt 0 1pt}
+  .skills .plot p{font-size:10pt;margin:0}
 }
